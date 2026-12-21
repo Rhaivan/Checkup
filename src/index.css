@@ -1,0 +1,18 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-cream font-sans text-ink antialiased; }
+}
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-[1240px] px-6; }
+  .eyebrow { @apply text-sm font-bold uppercase tracking-[.08em] text-forest; }
+  .h2 { @apply text-3xl font-extrabold tracking-tight md:text-4xl; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
