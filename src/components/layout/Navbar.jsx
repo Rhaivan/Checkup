@@ -32,7 +32,7 @@ export default function Navbar() {
           >
             K
           </motion.span>
-          Kelasku
+          INOCHECKUP
         </a>
 
         <nav className="hidden items-center gap-7 text-[15px] font-semibold md:flex">
