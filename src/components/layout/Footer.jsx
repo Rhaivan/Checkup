@@ -15,8 +15,8 @@ export default function Footer() {
       <div className="container-x pb-8 pt-16">
         <Stagger className="flex flex-wrap justify-between gap-10" gap={0.12}>
           <StaggerItem className="min-w-[260px] flex-[1_1_280px]">
-            <div className="mb-3 text-2xl font-extrabold text-white">Kelasku</div>
-            <p className="mb-5 max-w-[320px] text-[15px] leading-relaxed">Platform belajar online dengan kursus dari para ahli.</p>
+            <div className="mb-3 text-2xl font-extrabold text-white">Inocheckup</div>
+            <p className="mb-5 max-w-[320px] text-[15px] leading-relaxed">Platform yang memverifikasi kelayakan anda untuk masuk ke sebuah perusahaan .</p>
             <form className="mb-6 flex flex-wrap gap-2" onSubmit={(e) => e.preventDefault()}>
               <label htmlFor="newsletter" className="sr-only">Email</label>
               <input id="newsletter" type="email" placeholder="Alamat email" className="min-h-[48px] min-w-0 flex-1 rounded-full border-0 px-5 text-ink outline-none ring-lime focus:ring-2" />
@@ -45,7 +45,7 @@ export default function Footer() {
           ))}
         </Stagger>
 
-        <div className="mt-12 border-t border-[#2a4339] pt-6 text-sm">©2026 Kelasku. Hak cipta dilindungi.</div>
+        <div className="mt-12 border-t border-[#2a4339] pt-6 text-sm">©2026 Inocheckup. Hak cipta dilindungi.</div>
       </div>
     </footer>
   )

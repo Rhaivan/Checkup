@@ -35,9 +35,9 @@ export default function Hero() {
 
       <div className="container-x relative flex flex-wrap items-center gap-12 pb-24 pt-20">
         <motion.div style={{ opacity: fade }} className="min-w-0 flex-[1_1_520px]">
-          <motion.span {...fadeUp(0)} className="inline-block animate-ring rounded-full bg-forest-700 px-4 py-2 text-sm font-bold text-lime motion-reduce:animate-none">
+          <span className="inline-block rounded-full bg-forest-700 px-4 py-2 text-sm font-bold text-lime">
             Baru! Belajar kapan saja, di mana saja
-          </motion.span>
+          </span>
 
           <motion.h1
             initial="hidden"
@@ -102,3 +102,5 @@ export default function Hero() {
     </section>
   )
 }
+
+
