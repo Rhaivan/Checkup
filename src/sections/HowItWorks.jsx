@@ -2,11 +2,13 @@ import { motion } from 'framer-motion'
 import { steps } from '../data/content.js'
 import SectionHeader from '../components/ui/SectionHeader.jsx'
 import { Stagger, StaggerItem } from '../components/ui/Stagger.jsx'
+import { useExternalLanguage } from '../i18n.jsx'
 
 export default function HowItWorks() {
+  const { lang, t } = useExternalLanguage()
   return (
     <section id="cara" className="container-x pb-6 pt-20">
-      <SectionHeader eyebrow="Cara belajar" title="Proses belajar yang sederhana" />
+      <SectionHeader eyebrow={t('learningWay')} title={t('simpleProcess')} />
       <Stagger className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4" gap={0.15}>
         {steps.map((s, i) => (
           <StaggerItem key={s.title}>

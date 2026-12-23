@@ -3,8 +3,10 @@ import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-
 import { Menu, X } from 'lucide-react'
 import { navLinks } from '../../data/content.js'
 import Button from '../ui/Button.jsx'
+import { useLanguage } from '../../i18n.jsx'
 
 export default function Navbar() {
+  const { lang, setLang, t } = useLanguage()
   const { scrollY } = useScroll()
   const [hidden, setHidden] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -24,7 +26,7 @@ export default function Navbar() {
       className={`sticky top-0 z-50 border-b border-line bg-white/90 backdrop-blur transition-shadow ${scrolled ? 'shadow-lg shadow-forest/10' : ''}`}
     >
       <div className="container-x flex items-center justify-between gap-4 py-3.5">
-        <a href="#beranda" className="flex items-center gap-2.5 text-2xl font-extrabold text-forest">
+        <a href="/" className="flex items-center gap-2.5 text-2xl font-extrabold text-forest">
           <motion.span
             whileHover={{ rotate: 360 }}
             transition={{ duration: 0.6 }}
@@ -35,18 +37,23 @@ export default function Navbar() {
           INOCHECKUP
         </a>
 
-        <nav className="hidden items-center gap-7 text-[15px] font-semibold md:flex">
-          {navLinks.map((l) => (
+        <nav className="hidden items-center gap-5 text-sm font-semibold lg:flex">
+          {navLinks.map((l, i) => (
             <a key={l.label} href={l.href} className="group relative flex min-h-[44px] items-center hover:text-forest">
-              {l.label}
+              {[t('home'), t('about'), t('instructors'), t('blog'), t('contact')][i]}
               <span className="absolute bottom-1.5 left-0 h-0.5 w-full origin-left scale-x-0 bg-forest transition-transform duration-300 group-hover:scale-x-100" />
             </a>
           ))}
         </nav>
 
         <div className="hidden items-center gap-3 md:flex">
-          <a href="#" className="flex min-h-[44px] items-center px-2 text-[15px] font-semibold">Masuk</a>
-          <Button href="#kursus">Daftar sekarang</Button>
+          <div className="language-switch" role="group" aria-label={t('language')}>
+            <button type="button" onClick={() => setLang('en')} aria-pressed={lang === 'en'} className={lang === 'en' ? 'active' : ''}>EN</button>
+            <span aria-hidden="true" />
+            <button type="button" onClick={() => setLang('id')} aria-pressed={lang === 'id'} className={lang === 'id' ? 'active' : ''}>ID</button>
+          </div>
+          <a href="/masuk" className="flex min-h-[44px] items-center px-2 text-sm font-semibold">{t('signIn')}</a>
+          <Button href="/daftar">{t('signUp')}</Button>
         </div>
 
         <button
@@ -83,6 +90,18 @@ export default function Navbar() {
                   {l.label}
                 </motion.a>
               ))}
+              <div className="mt-2 flex items-center justify-between border-t border-line pt-3">
+                <span className="text-sm font-semibold text-[#52625b]">{t('language')}</span>
+                <div className="language-switch" role="group" aria-label={t('language')}>
+                  <button type="button" onClick={() => setLang('en')} aria-pressed={lang === 'en'} className={lang === 'en' ? 'active' : ''}>EN</button>
+                  <span aria-hidden="true" />
+                  <button type="button" onClick={() => setLang('id')} aria-pressed={lang === 'id'} className={lang === 'id' ? 'active' : ''}>ID</button>
+                </div>
+              </div>
+              <div className="mt-3 flex gap-3 border-t border-line pt-3">
+                <a href="/masuk" className="flex min-h-11 flex-1 items-center justify-center rounded-full border border-line text-sm font-semibold">{t('signIn')}</a>
+                <a href="/daftar" className="flex min-h-11 flex-1 items-center justify-center rounded-full bg-forest text-sm font-semibold text-white">{t('signUp')}</a>
+              </div>
             </div>
           </motion.nav>
         )}

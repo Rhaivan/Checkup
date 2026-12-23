@@ -3,13 +3,15 @@ import { motion } from 'framer-motion'
 import { reviews, testimonialStats } from '../data/content.js'
 import Reveal from '../components/ui/Reveal.jsx'
 import CountUp from '../components/ui/CountUp.jsx'
+import { useExternalLanguage } from '../i18n.jsx'
 
 export default function Testimonials() {
+  const { t } = useExternalLanguage()
   return (
     <section className="container-x pb-6 pt-20">
       <Reveal variant="zoom" className="flex flex-wrap gap-10 rounded-[32px] bg-forest p-8 text-white md:p-12">
         <Reveal variant="left" delay={0.2} className="min-w-0 flex-[1_1_320px]">
-          <h2 className="h2 mb-4 leading-tight">Kata para pelajar dari seluruh Indonesia</h2>
+          <h2 className="h2 mb-4 leading-tight">{t('testimonials')}</h2>
           <div className="mt-7 flex gap-8">
             {testimonialStats.map((s) => (
               <div key={s.label}>

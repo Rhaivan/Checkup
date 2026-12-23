@@ -16,3 +16,75 @@
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+@layer components {
+  .language-switch { @apply inline-flex h-9 items-center gap-1 rounded-xl bg-[#29343a] p-1 text-xs font-bold tracking-[.12em] text-[#7d858b]; }
+  .language-switch button { @apply min-w-[34px] rounded-lg px-2 py-1.5 transition-colors hover:text-white; }
+  .language-switch button.active { @apply bg-[#3d464c] text-white; }
+  .language-switch > span { @apply h-4 w-px bg-white/10; }
+  .contact-field { @apply block text-xs font-semibold text-ink; }
+  .contact-field > span { @apply mb-2 block; }
+  .contact-field input, .contact-field select, .contact-field textarea { @apply block w-full rounded-xl border border-[#e6e9e2] bg-white px-3.5 py-3 text-sm font-normal text-ink outline-none transition placeholder:text-ink/35 focus:border-forest focus:ring-4 focus:ring-forest/5; }
+  .contact-field textarea { @apply resize-y; }
+  .about-story-grid { @apply grid md:grid-cols-2; }
+  .about-orbit { @apply pointer-events-none absolute rounded-full border border-forest/10; }
+  .about-orbit-one { @apply -right-24 -top-24 h-[340px] w-[340px]; }
+  .about-orbit-two { @apply -right-8 top-[-58px] h-[220px] w-[220px]; }
+  .auth-shell { @apply grid min-h-screen bg-white lg:grid-cols-[.92fr_1.08fr]; }
+  .auth-story { @apply relative flex min-h-[390px] flex-col overflow-hidden bg-forest px-7 py-7 text-white sm:px-12 lg:min-h-screen lg:px-[8.5%] lg:py-10; }
+  .auth-brand { @apply relative z-10 flex w-fit items-center gap-2.5 text-lg font-extrabold tracking-wide; }
+  .auth-brand-mark { @apply flex h-8 w-8 items-center justify-center rounded-[10px] bg-lime text-lg font-black text-forest; }
+  .auth-story-content { @apply relative z-10 my-auto max-w-[530px] py-7 lg:py-10; }
+  .auth-story h1 { @apply max-w-[510px] text-[clamp(2.65rem,5vw,4.5rem)] font-bold leading-[1.04] tracking-[-.055em]; }
+  .auth-story h1 em { @apply font-serif font-medium text-lime; }
+  .auth-story-content > p { @apply mt-5 max-w-[410px] text-sm leading-7 text-white/70 sm:text-base; }
+  .auth-proof { @apply mt-9 flex items-center gap-3.5; }
+  .auth-avatars { @apply flex items-center pl-1; }
+  .auth-avatars span { @apply -ml-1 flex h-8 w-8 items-center justify-center rounded-full border-2 border-forest bg-[#d4e7ba] text-[10px] font-bold text-forest; }
+  .auth-avatars span:nth-child(2) { @apply bg-[#f0cba8]; }
+  .auth-avatars span:nth-child(3) { @apply bg-[#d9d0f0]; }
+  .auth-avatars span:nth-child(4) { @apply bg-lime; }
+  .auth-proof strong, .auth-proof small { @apply block; }
+  .auth-proof strong { @apply text-xs font-bold; }
+  .auth-proof small { @apply mt-0.5 text-[10px] text-white/60; }
+  .auth-story-foot { @apply relative z-10 flex items-center justify-between gap-3 border-t border-white/15 pt-5 text-[10px] text-white/60; }
+  .auth-story-foot span:last-child { @apply hidden text-[9px] font-semibold tracking-[.16em] sm:block; }
+  .auth-deco { @apply pointer-events-none absolute rounded-full border border-white/[.07]; }
+  .auth-deco-one { @apply -right-44 -top-52 h-[500px] w-[500px]; }
+  .auth-deco-two { @apply -right-24 -top-28 h-[350px] w-[350px]; }
+  .auth-panel { @apply relative flex min-h-screen flex-col px-6 pb-5 pt-5 sm:px-12 lg:px-[7%] lg:pb-7 lg:pt-8; }
+  .auth-back { @apply inline-flex min-h-10 w-fit items-center gap-2 text-xs font-semibold text-ink/55 transition hover:text-forest; }
+  .auth-form-wrap { @apply mx-auto my-auto w-full max-w-[390px] py-5; }
+  .auth-mobile-brand { @apply mb-6 flex items-center gap-2 text-sm font-extrabold tracking-wide text-forest lg:hidden; }
+  .auth-mobile-brand .auth-brand-mark { @apply h-7 w-7 text-sm; }
+  .auth-form-heading { @apply text-center; }
+  .auth-form-icon { @apply mx-auto mb-4 flex h-11 w-11 items-center justify-center rounded-2xl bg-[#eff5e8] text-forest; }
+  .auth-form-heading h2 { @apply text-[27px] font-bold tracking-[-.04em] text-ink; }
+  .auth-form-heading p { @apply mt-2 text-xs leading-5 text-ink/55; }
+  .auth-tabs { @apply mt-5 grid grid-cols-2 rounded-xl bg-[#f4f5f1] p-1; }
+  .auth-tabs button { @apply h-10 rounded-lg text-xs font-semibold text-ink/50 transition; }
+  .auth-tabs button.active { @apply bg-white text-forest shadow-sm; }
+  .auth-form { @apply mt-6 space-y-4; }
+  .auth-field { @apply block text-xs font-semibold text-ink; }
+  .auth-field > span { @apply mb-2 block; }
+  .auth-input { @apply flex h-12 items-center gap-3 rounded-xl border border-[#e6e9e2] px-3.5 text-ink/40 transition focus-within:border-forest focus-within:ring-4 focus-within:ring-forest/5; }
+  .auth-input input { @apply min-w-0 flex-1 bg-transparent text-xs font-medium text-ink outline-none placeholder:font-normal placeholder:text-ink/35; }
+  .auth-eye { @apply flex h-8 w-8 items-center justify-center rounded-lg text-ink/45 transition hover:bg-[#f3f5ef] hover:text-forest; }
+  .auth-hint { @apply mt-1.5 block text-[10px] font-normal text-ink/45; }
+  .auth-options { @apply flex items-center justify-between text-[10px]; }
+  .auth-options label { @apply flex cursor-pointer items-center gap-2 text-ink/60; }
+  .auth-options input { @apply h-3.5 w-3.5 accent-forest; }
+  .auth-options a, .auth-terms a { @apply font-semibold text-forest; }
+  .auth-terms { @apply text-[10px] leading-5 text-ink/55; }
+  .auth-submit { @apply flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-forest text-xs font-bold text-white transition hover:bg-[#183d33] focus:outline-none focus:ring-4 focus:ring-forest/15; }
+  .auth-divider { @apply my-4 flex items-center gap-3 text-[10px] text-ink/40; }
+  .auth-divider::before, .auth-divider::after { content: ''; @apply h-px flex-1 bg-[#e9ebe6]; }
+  .auth-google { @apply flex h-11 w-full items-center justify-center gap-2.5 rounded-xl border border-[#e6e9e2] text-xs font-semibold text-ink/75 transition hover:bg-[#fafbf9]; }
+  .google-g { @apply text-sm font-black text-[#4285f4]; }
+  .auth-switch { @apply mt-4 text-center text-[11px] text-ink/55; }
+  .auth-switch button { @apply ml-1 font-bold text-forest; }
+  .auth-safe { @apply mt-5 flex items-center justify-center gap-1.5 text-[10px] text-ink/40; }
+  .auth-safe svg { @apply text-forest; }
+  .auth-footer { @apply text-center text-[9px] text-ink/40; }
+  .auth-footer span { @apply px-1.5 text-forest/50; }
+}

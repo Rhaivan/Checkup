@@ -1,5 +1,5 @@
 import {
-  Code, Palette, Bot, GraduationCap, Languages, Megaphone, Briefcase, ChartColumn, HeartPulse,
+  Code, Palette, Bot, Megaphone, Briefcase,
 } from 'lucide-react'
 
 /*
@@ -8,11 +8,11 @@ import {
  */
 
 export const navLinks = [
-  { label: 'Beranda', href: '#beranda' },
-  { label: 'Kursus', href: '#kursus' },
-  { label: 'Instruktur', href: '#instruktur' },
-  { label: 'Blog', href: '#blog' },
-  { label: 'Kontak', href: '#kontak' },
+  { label: 'Beranda', href: '/#beranda' },
+  { label: 'Tentang', href: '/tentang' },
+  { label: 'Instruktur', href: '/#instruktur' },
+  { label: 'Blog', href: '/blog' },
+  { label: 'Kontak', href: '/kontak' },
 ]
 
 export const heroStats = [
@@ -22,15 +22,11 @@ export const heroStats = [
 ]
 
 export const categories = [
-  { name: 'Pemrograman', icon: Code, tone: 'bg-[#e3efe6]' },
-  { name: 'Desain', icon: Palette, tone: 'bg-mint' },
-  { name: 'Kecerdasan Buatan', icon: Bot, tone: 'bg-[#f6e8d2]' },
-  { name: 'Akademik', icon: GraduationCap, tone: 'bg-[#e0ebf2]' },
-  { name: 'Bahasa', icon: Languages, tone: 'bg-[#e3efe6]' },
-  { name: 'Pemasaran', icon: Megaphone, tone: 'bg-mint' },
-  { name: 'Bisnis', icon: Briefcase, tone: 'bg-[#f6e8d2]' },
-  { name: 'Ilmu Data', icon: ChartColumn, tone: 'bg-[#e0ebf2]' },
-  { name: 'Kesehatan', icon: HeartPulse, tone: 'bg-[#e3efe6]' },
+  { name: 'Perkantoran', icon: Briefcase, tone: 'bg-[#e3efe6]' },
+  { name: 'RPL', icon: Code, tone: 'bg-mint' },
+  { name: 'TKJ', icon: Bot, tone: 'bg-[#f6e8d2]' },
+  { name: 'DKV', icon: Palette, tone: 'bg-[#e0ebf2]' },
+  { name: 'Pemasaran/Marketing', icon: Megaphone, tone: 'bg-[#e3efe6]' },
 ]
 
 export const courses = [
@@ -53,7 +49,21 @@ export const packages = [
   { title: 'Paket kursus fondasi' },
 ]
 
-export const partners = ['[Logo 1]', '[Logo 2]', '[Logo 3]', '[Logo 4]', '[Logo 5]', '[Logo 6]']
+import itbLogo from '../img/itebe.png'
+import smkn4Logo from '../img/opat.png'
+import unpadLogo from '../img/unpad.png'
+import uiLogo from '../img/ui.png'
+import ugmLogo from '../img/ugm.png'
+import upiLogo from '../img/upi.png'
+
+export const partners = [
+  { name: 'Institut Teknologi Bandung', shortName: 'ITB', logo: itbLogo },
+  { name: 'SMKN 4 Bandung', shortName: 'SMKN 4 Bandung', logo: smkn4Logo },
+  { name: 'Universitas Padjadjaran', shortName: 'UNPAD', logo: unpadLogo },
+  { name: 'Universitas Indonesia', shortName: 'UI', logo: uiLogo },
+  { name: 'Universitas Gadjah Mada', shortName: 'UGM', logo: ugmLogo },
+  { name: 'Universitas Pendidikan Indonesia', shortName: 'UPI', logo: upiLogo },
+]
 
 export const steps = [
   { title: 'Pilih kursusmu', text: 'Telusuri kategori dan temukan kelas yang cocok dengan tujuanmu.' },
@@ -83,6 +93,10 @@ export const posts = [
   { tag: 'Belajar', title: '[Judul artikel blog]', meta: '[Penulis] · [Tanggal]', tone: 'bg-[#e3efe6]' },
   { tag: 'Online', title: '[Judul artikel blog]', meta: '[Penulis] · [Tanggal]', tone: 'bg-mint' },
   { tag: 'Pendidikan', title: '[Judul artikel blog]', meta: '[Penulis] · [Tanggal]', tone: 'bg-[#f6e8d2]' },
+  { tag: 'Produktivitas', title: '5 cara menjaga fokus saat belajar online', meta: 'Tim INOCHECKUP · 12 Desember 2026', tone: 'bg-[#e0ebf2]' },
+  { tag: 'Karier', title: 'Bangun portofolio pertamamu selagi belajar', meta: 'Tim INOCHECKUP · 8 Desember 2026', tone: 'bg-[#f6e8d2]' },
+  { tag: 'Teknologi', title: 'Mengenal AI dan cara memakainya untuk belajar', meta: 'Tim INOCHECKUP · 2 Desember 2026', tone: 'bg-mint' },
+  { tag: 'Panduan', title: 'Menyusun target belajar yang realistis', meta: 'Tim INOCHECKUP · 25 November 2026', tone: 'bg-[#e3efe6]' },
 ]
 
 export const footerColumns = [

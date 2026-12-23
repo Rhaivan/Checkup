@@ -3,6 +3,7 @@ import SectionHeader from '../components/ui/SectionHeader.jsx'
 import { Stagger, StaggerItem } from '../components/ui/Stagger.jsx'
 import Tilt from '../components/ui/Tilt.jsx'
 import Button from '../components/ui/Button.jsx'
+import { useExternalLanguage } from '../i18n.jsx'
 
 const packageDetails = [
   {
@@ -20,9 +21,10 @@ const packageDetails = [
 ]
 
 export default function Packages() {
+  const { t, lang } = useExternalLanguage()
   return (
     <section className="container-x pb-6 pt-20">
-      <SectionHeader title="Jurusan yang tersedia" linkLabel="Lihat semua jurusan" />
+      <SectionHeader title={t('availableMajors')} linkLabel={t('allMajors')} href="/jurusan" />
       <Stagger className="grid gap-5 md:grid-cols-2 lg:grid-cols-3" gap={0.12}>
         {packages.map((p, index) => (
           <StaggerItem key={p.title}>
@@ -36,7 +38,7 @@ export default function Packages() {
                 />
                 <h3 className="text-[22px] font-bold leading-tight">{p.title}</h3>
                 <p className="text-sm leading-relaxed text-[#52625b]">{packageDetails[index]?.description}</p>
-                <Button href="#" className="mt-1.5 w-full">Lihat jurusan</Button>
+                <Button href="/jurusan" className="mt-1.5 w-full">{t('seeMajor')}</Button>
               </article>
             </Tilt>
           </StaggerItem>

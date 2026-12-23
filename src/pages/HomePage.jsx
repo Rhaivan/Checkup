@@ -4,7 +4,7 @@ import Navbar from '../components/layout/Navbar.jsx'
 import Footer from '../components/layout/Footer.jsx'
 import Hero from '../sections/Hero.jsx'
 import Categories from '../sections/Categories.jsx'
-import Courses from '../sections/Courses.jsx'
+import About from '../sections/About.jsx'
 import VideoStats from '../sections/VideoStats.jsx'
 import Packages from '../sections/Packages.jsx'
 import Partners from '../sections/Partners.jsx'
@@ -23,7 +23,7 @@ export default function HomePage() {
       <main>
         <Hero />
         <Categories />
-        <Courses />
+        <About />
         <VideoStats />
         <Packages />
         <Partners />

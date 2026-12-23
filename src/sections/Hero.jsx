@@ -6,9 +6,7 @@ import CountUp from '../components/ui/CountUp.jsx'
 import Tilt from '../components/ui/Tilt.jsx'
 import { ease } from '../components/ui/Reveal.jsx'
 import { heroStats } from '../data/content.js'
-
-const words = 'Bangun keterampilan nyata bersama kursus dari para ahli'.split(' ')
-const accent = new Set(['keterampilan', 'nyata'])
+import { useExternalLanguage } from '../i18n.jsx'
 
 const wordV = { hidden: { y: '110%' }, show: { y: 0, transition: { duration: 0.8, ease } } }
 const fadeUp = (delay) => ({
@@ -18,6 +16,9 @@ const fadeUp = (delay) => ({
 })
 
 export default function Hero() {
+  const { lang, t } = useExternalLanguage()
+  const words = (lang === 'en' ? 'Build real skills with courses from experts' : t('heroTitle')).split(' ')
+  const accent = new Set(lang === 'en' ? ['real', 'skills'] : ['keterampilan', 'nyata'])
   const ref = useRef(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
   const yBig = useTransform(scrollYProgress, [0, 1], [0, 180])
@@ -36,7 +37,7 @@ export default function Hero() {
       <div className="container-x relative flex flex-wrap items-center gap-12 pb-24 pt-20">
         <motion.div style={{ opacity: fade }} className="min-w-0 flex-[1_1_520px]">
           <span className="inline-block rounded-full bg-forest-700 px-4 py-2 text-sm font-bold text-lime">
-            Baru! Belajar kapan saja, di mana saja
+            {t('heroBadge')}
           </span>
 
           <motion.h1
@@ -53,37 +54,35 @@ export default function Hero() {
           </motion.h1>
 
           <motion.p {...fadeUp(0.7)} className="mb-8 max-w-[520px] text-lg leading-relaxed text-[#d3e3da]">
-            Pilih kelas yang sesuai tujuanmu, belajar sesuai ritmemu, dan dapatkan sertifikat setelah selesai.
+            {t('heroText')}
           </motion.p>
 
           <motion.div {...fadeUp(0.85)} className="mb-7 flex flex-wrap gap-3.5">
-            <Button href="#kursus" variant="lime">Daftar sekarang</Button>
-            <Button href="#cara" variant="outline"><Play className="h-4 w-4" aria-hidden /> Lihat cara belajar</Button>
+            <Button href="/daftar" variant="lime">{t('signUp')}</Button>
+            <Button href="#cara" variant="outline"><Play className="h-4 w-4" aria-hidden /> {t('learnWay')}</Button>
           </motion.div>
 
           <motion.div {...fadeUp(1)} className="flex flex-wrap gap-x-6 gap-y-2.5 text-sm font-semibold text-[#d3e3da]">
-            <span>Kursus online</span>
-            <span>Akses seumur hidup</span>
-            <span>Sertifikat</span>
+            <span>{t('onlineCourses')}</span>
+            <span>{t('lifetime')}</span>
+            <span>{t('certificate')}</span>
           </motion.div>
         </motion.div>
 
         <div className="min-w-0 flex-[1_1_380px]">
           <motion.div style={{ y: yPanel }} initial={{ opacity: 0, scale: 0.9, rotate: -3 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ duration: 0.9, delay: 0.3, ease }} className="relative">
-            {/* Ganti panel ini dengan <img src="..." /> bila sudah punya foto */}
             <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[28px] bg-forest-600">
-              <motion.div animate={{ scale: [1, 1.25, 1] }} transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }} className="absolute -left-10 top-10 h-48 w-48 rounded-full bg-lime/30" />
-              <motion.div animate={{ scale: [1.2, 1, 1.2] }} transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }} className="absolute -bottom-10 right-6 h-56 w-56 rounded-full bg-forest-700" />
-              <div className="absolute inset-0 flex items-center justify-center text-sm font-bold text-lime">Foto pelajar (hero)</div>
+              <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=85" alt="Pelajar belajar bersama di ruang kelas" className="absolute inset-0 h-full w-full object-cover" />
+              <div className="absolute inset-0 bg-gradient-to-tr from-forest/65 via-transparent to-forest/10" />
             </div>
 
             <motion.div animate={{ y: [0, -12, 0] }} transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }} className="absolute -left-4 bottom-10 flex items-center gap-3 rounded-2xl bg-white p-3.5 pr-5 text-ink shadow-xl">
               <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-mint text-forest"><Award className="h-5 w-5" aria-hidden /></span>
-              <span className="text-sm font-bold">Sertifikat<br /><span className="font-medium text-[#52625b]">setelah lulus</span></span>
+              <span className="text-sm font-bold">{t('certificate')}<br /><span className="font-medium text-[#52625b]">{t('afterComplete')}</span></span>
             </motion.div>
             <motion.div animate={{ y: [0, 12, 0] }} transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }} className="absolute -right-3 top-8 flex items-center gap-3 rounded-2xl bg-white p-3.5 pr-5 text-ink shadow-xl">
               <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-mint text-forest"><InfinityIcon className="h-5 w-5" aria-hidden /></span>
-              <span className="text-sm font-bold">Akses<br /><span className="font-medium text-[#52625b]">seumur hidup</span></span>
+              <span className="text-sm font-bold">{lang === 'en' ? 'Access' : 'Akses'}<br /><span className="font-medium text-[#52625b]">{t('lifetime').replace('Akses ', '')}</span></span>
             </motion.div>
           </motion.div>
 
