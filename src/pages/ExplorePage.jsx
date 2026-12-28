@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useState } from 'react'
 import { ArrowRight, BookOpen, GraduationCap } from 'lucide-react'
 import ScrollProgress from '../components/ui/ScrollProgress.jsx'
 import TopBar from '../components/layout/TopBar.jsx'
@@ -15,17 +15,16 @@ const courseImages = [
 
 export default function ExplorePage({ initialTab = 'kategori' }) {
   const { t, lang } = useExternalLanguage()
-  const showCategoriesFirst = initialTab === 'kategori'
-  const showCategories = initialTab === 'kategori'
-  const showMajors = initialTab === 'jurusan'
-
-  useEffect(() => {
-    if (showMajors) {
-      window.requestAnimationFrame(() => {
-        document.getElementById('jurusan')?.scrollIntoView({ block: 'start' })
-      })
-    }
-  }, [showMajors])
+  const [activeTab, setActiveTab] = useState(initialTab)
+  const showCategoriesFirst = activeTab === 'kategori'
+  const showCategories = activeTab === 'kategori'
+  const showMajors = activeTab === 'jurusan'
+  const selectTab = (event, tab) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return
+    event.preventDefault()
+    setActiveTab(tab)
+    window.history.replaceState(window.history.state, '', tab === 'kategori' ? '/kategori' : '/jurusan')
+  }
 
   return (
     <div className="overflow-x-clip">
@@ -44,13 +43,14 @@ export default function ExplorePage({ initialTab = 'kategori' }) {
               {t('exploreText')}
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <a href="/kategori" className={`rounded-full px-5 py-3 text-sm font-bold ${showCategories ? 'bg-lime text-forest' : 'border border-white/25 text-white transition-colors hover:bg-white/10'}`}>{t('categoriesTab')}</a>
-              <a href="/jurusan" className={`rounded-full px-5 py-3 text-sm font-bold ${showMajors ? 'bg-lime text-forest' : 'border border-white/25 text-white transition-colors hover:bg-white/10'}`}>{t('majorsTab')}</a>
+              <a href="/kategori" onClick={(event) => selectTab(event, 'kategori')} aria-current={showCategories ? 'page' : undefined} className={`rounded-full px-5 py-3 text-sm font-bold ${showCategories ? 'bg-lime text-forest' : 'border border-white/25 text-white transition-colors hover:bg-white/10'}`}>{t('categoriesTab')}</a>
+              <a href="/jurusan" onClick={(event) => selectTab(event, 'jurusan')} aria-current={showMajors ? 'page' : undefined} className={`rounded-full px-5 py-3 text-sm font-bold ${showMajors ? 'bg-lime text-forest' : 'border border-white/25 text-white transition-colors hover:bg-white/10'}`}>{t('majorsTab')}</a>
             </div>
           </div>
         </section>
 
-        {showCategories && <section id="kategori" className="container-x scroll-mt-24 pt-12 md:pt-16">
+        <div className="grid grid-cols-1">
+        <section id="kategori" aria-hidden={!showCategories} className={`container-x scroll-mt-24 row-start-1 col-start-1 pt-12 md:pt-16 ${showCategories ? '' : 'invisible pointer-events-none'}`}>
           <div className="mb-7 flex items-end justify-between gap-4">
             <div>
               <p className="eyebrow">{t('chooseInterest')}</p>
@@ -67,9 +67,9 @@ export default function ExplorePage({ initialTab = 'kategori' }) {
               </a>
             ))}
           </div>
-        </section>}
+        </section>
 
-        {showMajors && <section id="jurusan" className="container-x scroll-mt-24 pt-16 md:pt-20">
+        <section id="jurusan" aria-hidden={!showMajors} className={`container-x scroll-mt-24 row-start-1 col-start-1 pt-16 md:pt-20 ${showMajors ? '' : 'invisible pointer-events-none'}`}>
           <div className="mb-7 flex items-end justify-between gap-4">
             <div>
               <p className="eyebrow">{lang === 'en' ? 'Guided learning' : 'Belajar terarah'}</p>
@@ -85,7 +85,8 @@ export default function ExplorePage({ initialTab = 'kategori' }) {
               </article>
             ))}
           </div>
-        </section>}
+        </section>
+        </div>
       </main>
       <Footer />
     </div>

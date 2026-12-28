@@ -5,8 +5,26 @@ import { useExternalLanguage } from '../i18n.jsx'
 export default function AuthPage({ initialMode = 'login' }) {
   const [mode, setMode] = useState(initialMode)
   const [showPassword, setShowPassword] = useState(false)
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [loginError, setLoginError] = useState('')
   const { lang, t } = useExternalLanguage()
   const isRegister = mode === 'register'
+  const adminLogin = new URLSearchParams(window.location.search).get('next') === '/admin'
+  const handleSubmit = (event) => {
+    event.preventDefault()
+    const isDemoAdmin = email.trim().toLowerCase() === 'admin@inocheckup.id'
+    if (adminLogin || isDemoAdmin) {
+      if (!isDemoAdmin || password !== 'inocheckup-demo-2026') {
+        setLoginError('Email atau kata sandi admin demo tidak cocok.')
+        return
+      }
+      sessionStorage.setItem('inocheckup-admin-demo-session', 'active')
+      sessionStorage.setItem('inocheckup-admin-splash', 'pending')
+      window.location.assign('/admin')
+      return
+    }
+  }
 
   return (
     <main className="auth-shell">
@@ -33,28 +51,32 @@ export default function AuthPage({ initialMode = 'login' }) {
           <div className="auth-mobile-brand"><span className="auth-brand-mark">K</span> INOCHECKUP</div>
           <div className="auth-form-heading">
             <span className="auth-form-icon"><GraduationCap size={21} /></span>
-            <h2>{isRegister ? t('registerWelcome') : t('loginWelcome')}</h2>
-            <p>{isRegister ? t('registerSub') : t('loginSub')}</p>
+            <h2>{adminLogin ? 'Masuk ke admin' : isRegister ? t('registerWelcome') : t('loginWelcome')}</h2>
+            <p>{adminLogin ? 'Gunakan akun demo untuk membuka dashboard INOCHECKUP.' : isRegister ? t('registerSub') : t('loginSub')}</p>
           </div>
 
-          <div className="auth-tabs" role="tablist" aria-label="Jenis akun">
+          {adminLogin && <div className="mt-5 rounded-xl border border-[#dfe9c5] bg-[#f4f8e9] p-3.5 text-[11px] leading-5 text-forest"><strong className="block">Akun admin demo</strong><span>Email: admin@inocheckup.id</span><br /><span>Kata sandi: inocheckup-demo-2026</span></div>}
+
+          {!adminLogin && <div className="auth-tabs" role="tablist" aria-label="Jenis akun">
             <button role="tab" aria-selected={!isRegister} className={!isRegister ? 'active' : ''} onClick={() => setMode('login')}>{t('signIn')}</button>
             <button role="tab" aria-selected={isRegister} className={isRegister ? 'active' : ''} onClick={() => setMode('register')}>{t('signup')}</button>
-          </div>
+          </div>}
 
-          <form className="auth-form" onSubmit={(event) => event.preventDefault()}>
+          <form className="auth-form" onSubmit={handleSubmit}>
             {isRegister && <label className="auth-field"><span>{t('fullName')}</span><div className="auth-input"><UserRound size={18} /><input autoComplete="name" placeholder={t('namePlaceholder')} required /></div></label>}
-            <label className="auth-field"><span>{t('email')}</span><div className="auth-input"><Mail size={18} /><input type="email" autoComplete="email" placeholder="name@email.com" required /></div></label>
-            <label className="auth-field"><span>{t('password')}</span><div className="auth-input"><LockKeyhole size={18} /><input type={showPassword ? 'text' : 'password'} autoComplete={isRegister ? 'new-password' : 'current-password'} placeholder={isRegister ? t('passwordMin') : t('passwordPlaceholder')} minLength={8} required /><button type="button" className="auth-eye" onClick={() => setShowPassword((value) => !value)} aria-label={showPassword ? 'Hide password' : 'Show password'}>{showPassword ? <EyeOff size={18} /> : <Eye size={18} />}</button></div>{isRegister && <small className="auth-hint">{t('passwordHint')}</small>}</label>
+            <label className="auth-field"><span>{t('email')}</span><div className="auth-input"><Mail size={18} /><input type="email" autoComplete="email" value={email} onChange={(event) => { setEmail(event.target.value); setLoginError('') }} placeholder="name@email.com" required /></div></label>
+            <label className="auth-field"><span>{t('password')}</span><div className="auth-input"><LockKeyhole size={18} /><input type={showPassword ? 'text' : 'password'} autoComplete={isRegister ? 'new-password' : 'current-password'} value={password} onChange={(event) => { setPassword(event.target.value); setLoginError('') }} placeholder={isRegister ? t('passwordMin') : t('passwordPlaceholder')} minLength={adminLogin ? undefined : 8} required /><button type="button" className="auth-eye" onClick={() => setShowPassword((value) => !value)} aria-label={showPassword ? 'Hide password' : 'Show password'}>{showPassword ? <EyeOff size={18} /> : <Eye size={18} />}</button></div>{isRegister && <small className="auth-hint">{t('passwordHint')}</small>}</label>
+            {loginError && <p role="alert" className="rounded-lg bg-[#fff0ee] px-3 py-2 text-[11px] font-semibold text-[#a84439]">{loginError}</p>}
             {!isRegister && <div className="auth-options"><label><input type="checkbox" /> <span>{t('remember')}</span></label><a href="mailto:bantuan@inocheckup.id?subject=Reset%20kata%20sandi">{t('forgot')}</a></div>}
             {isRegister && <p className="auth-terms">{t('terms')} <a href="#syarat">{t('termsLink')}</a> and <a href="#privasi">{t('privacy')}</a>.</p>}
-            <button className="auth-submit" type="submit">{isRegister ? t('createAccount') : t('loginAccount')} <ArrowRight size={18} /></button>
+            <button className="auth-submit" type="submit">{adminLogin ? 'Masuk ke dashboard' : isRegister ? t('createAccount') : t('loginAccount')} <ArrowRight size={18} /></button>
           </form>
 
-          <div className="auth-divider"><span>{t('continueWith')}</span></div>
+          {!adminLogin && <><div className="auth-divider"><span>{t('continueWith')}</span></div>
           <button className="auth-google" type="button" onClick={() => {}}><span className="google-g">G</span> Google</button>
           <div className="auth-switch">{isRegister ? t('already') : t('noAccount')} <button onClick={() => setMode(isRegister ? 'login' : 'register')}>{isRegister ? t('loginHere') : t('registerFree')}</button></div>
-          <div className="auth-safe"><Check size={14} /> {t('dataSafe')}</div>
+          {!isRegister && <div className="auth-switch mt-3">Admin? <a className="font-bold text-forest" href="/masuk?next=%2Fadmin">Masuk ke dashboard</a></div>}
+          <div className="auth-safe"><Check size={14} /> {t('dataSafe')}</div></>}
         </div>
         <footer className="auth-footer">© 2026 INOCHECKUP <span>•</span> {lang === 'en' ? 'Your learning companion, every step.' : 'Teman belajarmu, setiap langkah.'}</footer>
       </section>

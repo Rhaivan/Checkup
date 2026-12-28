@@ -20,12 +20,10 @@ export default function AboutPage() {
     <div className="overflow-x-clip">
       <ScrollProgress /><Navbar />
       <main>
-        <section className="relative isolate overflow-hidden bg-forest py-20 text-white md:py-28">
-          <div aria-hidden className="absolute -right-28 -top-48 h-[520px] w-[520px] rounded-full border border-white/10" />
-          <div aria-hidden className="absolute -right-8 -top-28 h-[370px] w-[370px] rounded-full border border-white/10" />
-          <div className="container-x relative grid items-end gap-10 md:grid-cols-[1.1fr_.9fr]">
-            <div><p className="text-xs font-bold uppercase tracking-[.16em] text-lime">{en ? 'ABOUT INOCHECKUP' : 'TENTANG INOCHECKUP'}</p><h1 className="mt-5 max-w-3xl text-4xl font-extrabold leading-[1.08] tracking-tight md:text-6xl">{en ? 'Helping you take your next step with confidence.' : 'Membantumu mengambil langkah berikutnya dengan percaya diri.'}</h1></div>
-            <p className="max-w-xl pb-1 text-base leading-7 text-white/70 md:text-lg">{en ? 'We bring learning and career preparation together so you can discover your strengths, build practical skills, and move toward work that fits you.' : 'Kami menghubungkan proses belajar dan persiapan karier agar kamu bisa mengenali potensi, membangun keterampilan, dan bersiap menuju pekerjaan yang sesuai.'}</p>
+        <section className="relative isolate overflow-hidden bg-forest py-12 text-white md:py-16">
+          <div className="container-x relative grid items-center gap-8 md:grid-cols-[1.1fr_.9fr] md:gap-10">
+            <div><p className="text-xs font-bold uppercase tracking-[.16em] text-lime">{en ? 'ABOUT INOCHECKUP' : 'TENTANG INOCHECKUP'}</p><h1 className="mt-4 max-w-[24ch] text-3xl font-extrabold leading-tight tracking-tight md:text-[44px]">{en ? 'Helping you take your next step with confidence.' : 'Membantumu mengambil langkah berikutnya dengan percaya diri.'}</h1></div>
+            <p className="max-w-xl text-sm leading-7 text-white/70 md:text-base">{en ? 'We bring learning and career preparation together so you can discover your strengths, build practical skills, and move toward work that fits you.' : 'Kami menghubungkan proses belajar dan persiapan karier agar kamu bisa mengenali potensi, membangun keterampilan, dan bersiap menuju pekerjaan yang sesuai.'}</p>
           </div>
         </section>
 

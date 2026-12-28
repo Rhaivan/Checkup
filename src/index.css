@@ -18,6 +18,24 @@
 }
 
 @layer components {
+  .login-splash { @apply fixed inset-0 z-[100] overflow-hidden; }
+  .login-splash-mask { @apply absolute inset-0; z-index: 1; background: #0e241e; mask-repeat: no-repeat; -webkit-mask-repeat: no-repeat; }
+  .login-splash-brand { @apply fixed z-[2] flex flex-col items-center; transform-origin: top left; }
+  .login-splash-lockup { @apply flex items-center gap-3; }
+  .login-splash-mark { @apply flex h-14 w-14 items-center justify-center rounded-[18px] bg-lime text-[30px] font-black text-forest; }
+  .login-splash-name { @apply text-[26px] font-extrabold tracking-[.035em] text-white; }
+  .login-splash-caption { @apply mt-4 text-[9px] font-bold tracking-[.3em] text-lime; }
+  .admin-nav-item { @apply flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-left text-xs font-semibold text-white/65 transition hover:bg-white/[.07] hover:text-white; }
+  .admin-nav-item.active { @apply bg-lime font-bold text-forest shadow-sm; }
+  .admin-nav-tooltip { @apply pointer-events-none absolute left-full top-1/2 z-[60] ml-3 hidden -translate-y-1/2 whitespace-nowrap rounded-lg bg-[#102b24] px-2.5 py-1.5 text-[10px] font-semibold text-white opacity-0 shadow-lg transition-opacity group-hover:opacity-100 lg:group-hover:block; }
+  .admin-profile-item { @apply flex min-h-10 w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-xs font-semibold leading-none text-[#52625b] transition-colors hover:bg-cream; }
+  .admin-profile-item svg { @apply h-4 w-4 flex-none; }
+  .admin-table thead { @apply bg-[#fafaf7]; }
+  .admin-table th { @apply whitespace-nowrap px-4 py-3 text-[9px] font-bold uppercase tracking-[.08em] text-[#8c9991] sm:px-5; }
+  .admin-table td { @apply border-t border-[#f0eee8] px-4 py-3.5 sm:px-5; }
+  .admin-field { @apply block text-xs font-semibold text-ink; }
+  .admin-field > span { @apply mb-2 block; }
+  .admin-field input, .admin-field select { @apply h-11 w-full rounded-xl border border-line bg-white px-3.5 text-xs font-medium text-ink outline-none transition placeholder:font-normal placeholder:text-[#9aa59e] focus:border-forest focus:ring-4 focus:ring-forest/5; }
   .language-switch { @apply inline-flex h-9 items-center gap-1 rounded-xl bg-[#29343a] p-1 text-xs font-bold tracking-[.12em] text-[#7d858b]; }
   .language-switch button { @apply min-w-[34px] rounded-lg px-2 py-1.5 transition-colors hover:text-white; }
   .language-switch button.active { @apply bg-[#3d464c] text-white; }
@@ -30,6 +48,50 @@
   .about-orbit { @apply pointer-events-none absolute rounded-full border border-forest/10; }
   .about-orbit-one { @apply -right-24 -top-24 h-[340px] w-[340px]; }
   .about-orbit-two { @apply -right-8 top-[-58px] h-[220px] w-[220px]; }
+  .service-choice { @apply flex min-h-[68px] flex-[1_1_210px] items-center gap-3 rounded-full border-2 border-[#e4e7df] bg-white px-5 py-2.5 text-forest transition-all duration-200 hover:-translate-y-0.5 hover:border-forest/50; }
+  .service-choice.active { @apply -rotate-1 border-forest bg-lime text-forest shadow-[4px_5px_0_#173b32]; }
+  .service-choice > svg { @apply flex-none; }
+  .service-choice strong, .service-choice small { @apply block; }
+  .service-choice strong { @apply text-sm font-extrabold; }
+  .service-choice small { @apply mt-0.5 text-[10px] leading-4 text-[#718078]; }
+  .service-choice.active small { @apply text-forest/70; }
+  .service-stage { @apply relative mx-auto w-full max-w-[590px]; height: clamp(510px, 72svh, 620px); }
+  .service-card-stack { @apply relative w-full; height: calc(100% - 52px); perspective: 1200px; }
+  .service-card { @apply absolute inset-0 z-10 flex flex-col overflow-hidden rounded-[30px] bg-forest p-6 text-white shadow-2xl shadow-forest/20 sm:p-9; height: 100%; min-height: 0; will-change: transform, opacity; }
+  .service-card.checkup { @apply bg-[#255243]; }
+  .service-card-icon { @apply flex h-14 w-14 items-center justify-center rounded-2xl bg-lime text-forest; }
+  .service-card-count { @apply rounded-full border border-white/20 px-3 py-1.5 text-[10px] font-bold tracking-[.14em] text-white/70; }
+  .service-card-visual { @apply flex min-h-0 flex-1 items-center justify-center px-2 py-4; }
+  .service-visual-panel { @apply relative flex min-h-[132px] w-full max-w-[460px] items-center gap-4 overflow-hidden rounded-2xl border border-white/15 bg-white/[.07] px-5 py-4; }
+  .service-card-visual.final .service-visual-panel { @apply min-h-[158px] bg-white/[.09]; }
+  .service-visual-icon { @apply flex h-11 w-11 flex-none items-center justify-center rounded-xl bg-lime/15 text-lime; }
+  .service-visual-copy { @apply min-w-0 flex-1; }
+  .service-visual-copy > span, .service-visual-copy > strong, .service-visual-copy > small { @apply block; }
+  .service-visual-copy > span { @apply text-[9px] font-bold tracking-[.14em] text-white/50; }
+  .service-visual-copy > strong { @apply mt-1 text-sm font-bold text-white; }
+  .service-visual-copy > small { @apply mt-1 text-[10px] leading-4 text-white/60; }
+  .service-visual-check { @apply flex h-8 w-8 flex-none items-center justify-center rounded-full bg-lime/15 text-lime; }
+  .service-readiness { @apply flex h-12 w-12 flex-none items-center justify-center rounded-full border-2 border-lime text-lg font-extrabold text-lime; }
+  .service-readiness span { @apply text-[9px]; }
+  .service-certificate-seal { @apply flex h-12 w-12 flex-none items-center justify-center rounded-full bg-lime text-forest; }
+  .service-visual-lines { @apply absolute bottom-3 left-[76px] right-5 flex gap-1.5; }
+  .service-visual-lines i { @apply h-1 rounded-full bg-white/15; }
+  .service-visual-lines i:first-child { @apply w-[34%] bg-lime/60; }
+  .service-visual-lines i:nth-child(2) { @apply w-[20%]; }
+  .service-visual-lines i:nth-child(3) { @apply w-[12%]; }
+  .service-card-eyebrow { @apply text-[10px] font-bold tracking-[.16em] text-lime; }
+  .service-card h3 { @apply mt-3 max-w-lg text-3xl font-extrabold leading-tight tracking-tight sm:text-[38px]; }
+  .service-card-text { @apply mt-3 max-w-lg text-sm leading-6 text-white/75 sm:text-base sm:leading-7; }
+  .service-card-body { @apply mt-auto flex flex-col gap-3 pt-8; }
+  .service-card-tags { @apply mt-2 flex flex-wrap gap-2; }
+  .service-tag { @apply rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[10px] font-semibold text-white/80; }
+  .service-controls { @apply absolute inset-x-1 bottom-0 z-20 flex items-center justify-between; }
+  .service-dot { @apply h-2.5 w-2.5 rounded-full bg-ink/20 transition-all; }
+  .service-dot.active { @apply w-8 rounded-full bg-forest; }
+  .service-arrow { @apply flex h-9 w-9 items-center justify-center rounded-full border border-ink/10 bg-white text-forest transition hover:border-forest hover:bg-forest hover:text-white; }
+  .service-scroll-section { position: relative; }
+  .service-scroll-inner { height: calc(100svh - 72px); min-height: 0; overflow: visible; }
+  .service-stage { @apply lg:translate-x-3; }
   .auth-shell { @apply grid min-h-screen bg-white lg:grid-cols-[.92fr_1.08fr]; }
   .auth-story { @apply relative flex min-h-[390px] flex-col overflow-hidden bg-forest px-7 py-7 text-white sm:px-12 lg:min-h-screen lg:px-[8.5%] lg:py-10; }
   .auth-brand { @apply relative z-10 flex w-fit items-center gap-2.5 text-lg font-extrabold tracking-wide; }
@@ -87,4 +149,48 @@
   .auth-safe svg { @apply text-forest; }
   .auth-footer { @apply text-center text-[9px] text-ink/40; }
   .auth-footer span { @apply px-1.5 text-forest/50; }
+}
+
+@media (max-width: 767px) {
+  .service-scroll-inner { height: calc(100svh - 64px); min-height: 0; padding-top: 1rem; padding-bottom: 1rem; }
+  .service-stage { height: clamp(430px, 58svh, 500px); }
+  .service-card { @apply p-5; }
+  .service-card h3 { @apply text-2xl; }
+  .service-card-text { @apply mt-2 text-sm leading-5; }
+  .service-card-visual { @apply px-0 py-2; }
+  .service-visual-panel { @apply min-h-[104px] gap-3 px-4 py-3; }
+  .service-card-visual.final .service-visual-panel { @apply min-h-[118px]; }
+  .service-visual-icon { @apply h-9 w-9; }
+  .service-certificate-seal, .service-readiness { @apply h-10 w-10; }
+  .service-visual-lines { @apply bottom-2 left-[64px] right-4; }
+}
+
+@media (max-height: 699px) {
+  .service-scroll-inner { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+  .service-stage { height: 470px; }
+  .service-card { @apply p-5; }
+  .service-card-icon { @apply h-11 w-11; }
+  .service-card-body { @apply gap-2 pt-8; }
+  .service-card h3 { @apply mt-1 text-2xl leading-tight; }
+  .service-card-text { @apply mt-1 text-sm leading-5; }
+  .service-card-tags { @apply mt-1; }
+}
+
+@media (max-height: 599px) {
+  .service-stage { height: 380px; }
+  .service-card { @apply p-4; }
+  .service-card-body { @apply gap-1 pt-8; }
+  .service-card h3 { @apply text-xl; }
+  .service-card-text { @apply text-xs leading-4; }
+  .service-card-visual { @apply py-1; }
+  .service-visual-panel { @apply min-h-[92px] px-3 py-2; }
+  .service-card-visual.final .service-visual-panel { @apply min-h-[104px]; }
+  .service-visual-copy > strong { @apply text-xs; }
+  .service-visual-copy > small { @apply text-[9px] leading-3; }
+  .service-certificate-seal, .service-readiness { @apply h-8 w-8; }
+  .service-tag { @apply px-2 py-1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-scroll-inner { height: auto; min-height: 0; overflow: visible; }
 }
