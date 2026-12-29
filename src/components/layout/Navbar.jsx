@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
 import { navLinks } from '../../data/content.js'
@@ -11,6 +11,25 @@ export default function Navbar() {
   const [hidden, setHidden] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+  const [participant, setParticipant] = useState(null)
+
+  useEffect(() => {
+    let active = true
+    const loadParticipant = () => {
+      try { if (active) setParticipant(JSON.parse(localStorage.getItem('inocheckup-checkup-session')) || null) }
+      catch { if (active) setParticipant(null) }
+    }
+    loadParticipant()
+    window.addEventListener('inocheckup-participant-change', loadParticipant)
+    return () => { active = false; window.removeEventListener('inocheckup-participant-change', loadParticipant) }
+  }, [])
+
+  async function signOutParticipant() {
+    localStorage.removeItem('inocheckup-checkup-session')
+    window.dispatchEvent(new Event('inocheckup-participant-change'))
+    setParticipant(null)
+    window.location.assign('/checkup')
+  }
 
   // sembunyi saat scroll turun, muncul lagi saat scroll naik
   useMotionValueEvent(scrollY, 'change', (v) => {
@@ -52,8 +71,7 @@ export default function Navbar() {
             <span aria-hidden="true" />
             <button type="button" onClick={() => setLang('id')} aria-pressed={lang === 'id'} className={lang === 'id' ? 'active' : ''}>ID</button>
           </div>
-          <a href="/masuk" className="flex min-h-[44px] items-center px-2 text-sm font-semibold">{t('signIn')}</a>
-          <Button href="/daftar">{t('signUp')}</Button>
+          {participant ? <div className="flex items-center gap-3 text-xs"><span className="max-w-28 truncate font-bold text-forest">{participant.name || participant.email}</span><a href="/checkup/riwayat" className="font-semibold hover:text-forest">Riwayat tes</a><a href="/checkup/profil" className="font-semibold hover:text-forest">Profil</a><button type="button" onClick={signOutParticipant} className="font-bold text-[#9b473e]">Keluar</button></div> : <><a href="/masuk" className="flex min-h-[44px] items-center px-2 text-sm font-semibold">{t('signIn')}</a><Button href="/daftar">{t('signUp')}</Button></>}
         </div>
 
         <button
@@ -61,8 +79,9 @@ export default function Navbar() {
           onClick={() => setOpen((o) => !o)}
           aria-label={open ? 'Tutup menu' : 'Buka menu'}
           aria-expanded={open}
-          className="flex h-11 w-11 items-center justify-center rounded-full border border-line md:hidden"
+          className={`flex h-11 items-center justify-center gap-2 rounded-full border border-line px-3 md:hidden ${participant ? 'w-auto' : 'w-11'}`}
         >
+          {participant && <span className="max-w-28 truncate text-xs font-bold text-forest">{participant.name || participant.email}</span>}
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>
@@ -99,8 +118,7 @@ export default function Navbar() {
                 </div>
               </div>
               <div className="mt-3 flex gap-3 border-t border-line pt-3">
-                <a href="/masuk" className="flex min-h-11 flex-1 items-center justify-center rounded-full border border-line text-sm font-semibold">{t('signIn')}</a>
-                <a href="/daftar" className="flex min-h-11 flex-1 items-center justify-center rounded-full bg-forest text-sm font-semibold text-white">{t('signUp')}</a>
+                {participant ? <><a onClick={() => setOpen(false)} href="/checkup/riwayat" className="flex min-h-11 flex-1 items-center justify-center rounded-full border border-line text-sm font-semibold">Riwayat tes</a><a onClick={() => setOpen(false)} href="/checkup/profil" className="flex min-h-11 flex-1 items-center justify-center rounded-full border border-line text-sm font-semibold">Profil</a><button type="button" onClick={signOutParticipant} className="flex min-h-11 flex-1 items-center justify-center rounded-full bg-forest text-sm font-semibold text-white">Keluar</button></> : <><a href="/masuk" className="flex min-h-11 flex-1 items-center justify-center rounded-full border border-line text-sm font-semibold">{t('signIn')}</a><a href="/daftar" className="flex min-h-11 flex-1 items-center justify-center rounded-full bg-forest text-sm font-semibold text-white">{t('signUp')}</a></>}
               </div>
             </div>
           </motion.nav>

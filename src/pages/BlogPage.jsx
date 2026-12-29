@@ -48,7 +48,12 @@ export default function BlogPage() {
     return matchesCategory && matchesTag && haystack.includes(query.trim().toLocaleLowerCase('id'))
   }), [sortedPosts, category, activeTag, query])
   const pageCount = Math.max(1, Math.ceil(filteredPosts.length / pageSize))
-  const visiblePosts = filteredPosts.slice((page - 1) * pageSize, page * pageSize)
+  const currentPage = Math.min(page, pageCount)
+  const visiblePosts = filteredPosts.slice((currentPage - 1) * pageSize, currentPage * pageSize)
+
+  useEffect(() => {
+    if (page !== currentPage) setPage(currentPage)
+  }, [page, currentPage])
 
   function changeCategory(value) { setCategory(value); setPage(1) }
   function changeQuery(value) { setQuery(value); setPage(1) }
@@ -135,7 +140,7 @@ export default function BlogPage() {
           </div>}
           <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-10">
             <div>
-              {visiblePosts.length ? <Stagger className="grid gap-4" gap={0.08}>
+              {visiblePosts.length ? <Stagger key={currentPage} className="grid gap-4" gap={0.08}>
                 {visiblePosts.map((post) => <StaggerItem key={post.title}>
                   <article className="group grid overflow-hidden rounded-3xl border border-line bg-white transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-forest/10 sm:grid-cols-[220px_minmax(0,1fr)]">
                     <PostImage post={post} className="h-52 w-full sm:h-full sm:min-h-[225px]" />
@@ -144,8 +149,8 @@ export default function BlogPage() {
                 </StaggerItem>)}
               </Stagger> : <div className="rounded-3xl border border-dashed border-line bg-white p-10 text-center text-sm text-[#52625b]">Tidak ada artikel yang cocok. Coba kata kunci atau kategori lain.<button type="button" onClick={clearTag} className="mx-auto mt-4 block rounded-full bg-forest px-4 py-2 font-bold text-white transition hover:bg-ink">Lihat semua tag</button></div>}
               <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
-                <p className="text-sm text-[#63716a]">Menampilkan {filteredPosts.length ? (page - 1) * pageSize + 1 : 0}–{Math.min(page * pageSize, filteredPosts.length)} dari {filteredPosts.length} artikel</p>
-                <nav aria-label="Pagination" className="flex items-center gap-2"><button type="button" disabled={page === 1} onClick={() => setPage((current) => Math.max(1, current - 1))} className="flex h-10 w-10 items-center justify-center rounded-full border border-line text-forest transition hover:bg-mint disabled:cursor-not-allowed disabled:opacity-40" aria-label="Halaman sebelumnya"><ChevronLeft className="h-5 w-5" /></button>{Array.from({ length: pageCount }, (_, index) => index + 1).map((number) => <button key={number} type="button" onClick={() => setPage(number)} aria-current={page === number ? 'page' : undefined} className={`h-10 min-w-10 rounded-full px-3 text-sm font-bold transition ${page === number ? 'bg-forest text-white' : 'border border-line text-forest hover:bg-mint'}`}>{number}</button>)}<button type="button" disabled={page === pageCount} onClick={() => setPage((current) => Math.min(pageCount, current + 1))} className="flex h-10 w-10 items-center justify-center rounded-full border border-line text-forest transition hover:bg-mint disabled:cursor-not-allowed disabled:opacity-40" aria-label="Halaman berikutnya"><ChevronRight className="h-5 w-5" /></button></nav>
+                <p className="text-sm text-[#63716a]">Menampilkan {filteredPosts.length ? (currentPage - 1) * pageSize + 1 : 0}–{Math.min(currentPage * pageSize, filteredPosts.length)} dari {filteredPosts.length} artikel</p>
+                <nav aria-label="Pagination" className="flex items-center gap-2"><button type="button" disabled={currentPage === 1} onClick={() => setPage((current) => Math.max(1, current - 1))} className="flex h-10 w-10 items-center justify-center rounded-full border border-line text-forest transition hover:bg-mint disabled:cursor-not-allowed disabled:opacity-40" aria-label="Halaman sebelumnya"><ChevronLeft className="h-5 w-5" /></button>{Array.from({ length: pageCount }, (_, index) => index + 1).map((number) => <button key={number} type="button" onClick={() => setPage(number)} aria-current={currentPage === number ? 'page' : undefined} className={`h-10 min-w-10 rounded-full px-3 text-sm font-bold transition ${currentPage === number ? 'bg-forest text-white' : 'border border-line text-forest hover:bg-mint'}`}>{number}</button>)}<button type="button" disabled={currentPage === pageCount} onClick={() => setPage((current) => Math.min(pageCount, current + 1))} className="flex h-10 w-10 items-center justify-center rounded-full border border-line text-forest transition hover:bg-mint disabled:cursor-not-allowed disabled:opacity-40" aria-label="Halaman berikutnya"><ChevronRight className="h-5 w-5" /></button></nav>
               </div>
             </div>
             <aside className="space-y-5" aria-label="Sidebar blog">

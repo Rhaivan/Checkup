@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Area, AreaChart, Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
-import { Activity, ArrowRight, ArrowUpRight, BookOpen, Check, ChevronDown, CircleUserRound, FileText, LayoutDashboard, LogOut, Menu, PanelLeftClose, PanelLeftOpen, Pencil, Plus, Search, SlidersHorizontal, Trash2, UsersRound, X } from 'lucide-react'
+import { Activity, ArrowRight, ArrowUpRight, Award, BookOpen, Check, ChevronDown, CircleUserRound, FileQuestion, FileText, LayoutDashboard, LogOut, Menu, PanelLeftClose, PanelLeftOpen, Pencil, Plus, Search, SlidersHorizontal, Trash2, UsersRound, X } from 'lucide-react'
 import CountUp from '../components/ui/CountUp.jsx'
 import BrandLogo from '../components/ui/BrandLogo.jsx'
 import LoginSplash from '../components/ui/LoginSplash.jsx'
 import { adminStats, initialBlogPosts, majorData, recentRegistrations, registrationData } from './data.js'
+import { CheckupResultsManager, QuestionBankManager } from '../checkup/CheckupAdmin.jsx'
 
 const iconMap = { users: UsersRound, book: BookOpen, file: FileText, activity: Activity }
 
@@ -13,6 +14,8 @@ function Sidebar({ page, onNavigate, open, onClose, collapsed, onToggle, logoRef
   const items = [
     { id: 'overview', label: 'Ringkasan', icon: LayoutDashboard },
     { id: 'blog', label: 'Kelola Blog', icon: FileText, badge: '24' },
+    { id: 'checkup-bank', label: 'Bank Soal', icon: FileQuestion },
+    { id: 'checkup-results', label: 'Hasil Peserta', icon: Award },
   ]
   return <>
     <AnimatePresence>{open && <motion.button aria-label="Tutup menu" className="fixed inset-0 z-40 bg-ink/40 lg:hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} />}</AnimatePresence>
@@ -37,6 +40,7 @@ function Sidebar({ page, onNavigate, open, onClose, collapsed, onToggle, logoRef
 }
 
 function AdminTopbar({ page, onMenu, onLogout }) {
+  const pageTitles = { overview: 'Ringkasan', blog: 'Kelola Blog', 'checkup-bank': 'Bank Soal', 'checkup-results': 'Hasil Peserta' }
   const [profileOpen, setProfileOpen] = useState(false)
   const profileRef = useRef(null)
   useEffect(() => {
@@ -48,7 +52,7 @@ function AdminTopbar({ page, onMenu, onLogout }) {
     return () => { document.removeEventListener('pointerdown', onPointerDown); document.removeEventListener('keydown', onKeyDown) }
   }, [profileOpen])
   return <header className="sticky top-0 z-30 flex h-[72px] items-center justify-between border-b border-line bg-white/90 px-4 backdrop-blur sm:px-7 lg:px-9">
-    <div className="flex items-center gap-3"><button className="rounded-xl border border-line p-2.5 text-forest lg:hidden" onClick={onMenu} aria-label="Buka menu"><Menu size={19} /></button><div><p className="text-[10px] font-medium text-[#87928b]">Workspace / <span className="text-forest">{page === 'blog' ? 'Blog' : 'Ringkasan'}</span></p><h1 className="mt-0.5 text-sm font-extrabold text-ink sm:text-base">{page === 'blog' ? 'Kelola Blog' : 'Ringkasan'}</h1></div></div>
+    <div className="flex items-center gap-3"><button className="rounded-xl border border-line p-2.5 text-forest lg:hidden" onClick={onMenu} aria-label="Buka menu"><Menu size={19} /></button><div><p className="text-[10px] font-medium text-[#87928b]">Workspace / <span className="text-forest">{pageTitles[page] || 'Ringkasan'}</span></p><h1 className="mt-0.5 text-sm font-extrabold text-ink sm:text-base">{pageTitles[page] || 'Ringkasan'}</h1></div></div>
     <div className="flex items-center gap-2 sm:gap-4">
       <div ref={profileRef} className="relative"><button onClick={() => setProfileOpen((value) => !value)} aria-haspopup="menu" aria-expanded={profileOpen} aria-label="Buka menu profil" className="flex items-center gap-1.5 rounded-full p-1 transition hover:bg-cream"><span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#f2c9ad] text-[11px] font-extrabold text-forest">AD</span><ChevronDown size={14} className={`hidden text-[#7c8982] transition-transform sm:block ${profileOpen ? 'rotate-180' : ''}`} /></button>
         <AnimatePresence>{profileOpen && <motion.div role="menu" initial={{ opacity: 0, y: 8, scale: .98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 6, scale: .98 }} transition={{ duration: .16 }} className="absolute right-0 top-full z-50 mt-2 w-[230px] overflow-hidden rounded-2xl border border-line bg-white p-2 shadow-xl shadow-ink/10"><div className="border-b border-line px-3 pb-3 pt-2"><p className="text-xs font-extrabold text-ink">Admin Demo</p><p className="mt-1 text-[10px] text-[#87928b]">admin@inocheckup.id</p></div><button role="menuitem" onClick={() => setProfileOpen(false)} className="admin-profile-item mt-2"><CircleUserRound size={16} />Profil</button><button role="menuitem" onClick={() => setProfileOpen(false)} className="admin-profile-item"><SlidersHorizontal size={16} />Pengaturan</button><div className="my-1 border-t border-line" /><button role="menuitem" onClick={onLogout} className="admin-profile-item text-[#b44d40] hover:bg-[#fff2ef]"><LogOut size={16} />Keluar</button></motion.div>}</AnimatePresence>
@@ -155,7 +159,7 @@ export default function AdminApp() {
     <div className="min-h-screen bg-cream">
       <Sidebar page={page} onNavigate={setPage} open={drawerOpen} onClose={() => setDrawerOpen(false)} collapsed={collapsed} onToggle={toggleSidebar} logoRef={logoRef} logoVisible={sidebarLogoVisible} />
       <motion.div initial={false} animate={{ scale: dashboardVisible ? 1 : 0.98, opacity: dashboardVisible ? 1 : 0.92 }} transition={{ duration: 1.4, ease: [0.65, 0, 0.35, 1] }} className={`min-h-screen origin-center transition-[padding] duration-300 ease-in-out ${collapsed ? 'lg:pl-20' : 'lg:pl-64'}`}>
-        {dashboardVisible && <><AdminTopbar page={page} onMenu={() => setDrawerOpen(true)} onLogout={logout} /><main className="mx-auto max-w-[1440px] p-4 sm:p-6 lg:p-9">{page === 'overview' ? <Overview /> : <BlogManager />}<footer className="mt-9 border-t border-line pt-4 text-[10px] text-[#9aa59e]">© 2026 INOCHECKUP · Dashboard admin demo</footer></main></>}
+        {dashboardVisible && <><AdminTopbar page={page} onMenu={() => setDrawerOpen(true)} onLogout={logout} /><main className="mx-auto max-w-[1440px] p-4 sm:p-6 lg:p-9">{page === 'overview' ? <Overview /> : page === 'blog' ? <BlogManager /> : page === 'checkup-bank' ? <QuestionBankManager /> : <CheckupResultsManager />}<footer className="mt-9 border-t border-line pt-4 text-[10px] text-[#9aa59e]">© 2026 INOCHECKUP · Dashboard admin demo</footer></main></>}
       </motion.div>
     </div>
     {showSplash && <LoginSplash ready={dashboardReady} targetRef={logoRef} onRevealStart={startDashboard} onComplete={finishSplash} />}
